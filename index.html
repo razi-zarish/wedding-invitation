@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiba &amp; Zain — Royal Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff1eb 0%, #ace0f9 35%, #f6d5f7 70%, #fbe9d7 100%);
+      --card: rgba(255, 255, 255, 0.94);
+      --ink: #2b1820;
+      --muted: #664d56;
+      --maroon: #8b1e3f;
+      --gold: #d49b35;
+      --gold-light: #fff3d6;
+      --mehndi-green: #147a55;
+      --mehndi-yellow: #f59e0b;
+      --barat-red: #9f1239;
+      --walima-teal: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 18px 14px 70px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+    }
+
+    /* ================= 3D ENVELOPE COVER ================= */
+    .envelope-stage {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .stage-heading {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      margin: 10px auto 26px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #7a1634, #a6244b);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(139, 30, 63, 0.35);
+    }
+
+    /* Letter inside envelope */
+    .envelope-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 188px;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff4db 100%);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px 12px;
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope-letter .mini-tag {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .envelope-letter h2 {
+      font-size: 32px;
+      color: var(--maroon);
+      margin: 4px 0;
+    }
+
+    .envelope-letter p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Front pocket triangles */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #9d2146 50%, #831838 50%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 125px;
+      background: linear-gradient(180deg, #b82954 0%, #8b1e3f 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s ease, z-index 0.2s ease;
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    /* Gold Wax Seal Button */
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #fff3c4;
+      background: radial-gradient(circle at 30% 30%, #f6cf65, #c68822);
+      color: #4a1220;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .wax-seal:hover {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    /* Envelope Open State */
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.opened .envelope-letter {
+      transform: translateY(-75px);
+      z-index: 4;
+    }
+
+    .tap-hint {
+      font-size: 13px;
+      color: var(--maroon);
+      font-weight: 600;
+    }
+
+    /* ================= MAIN COLORFUL APP ================= */
+    .app-shell {
+      display: none;
+    }
+
+    .app-shell.active {
+      display: block;
+      animation: fadeUp 0.55s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Colorful Sticky Navigation Bar */
+    .nav-bar {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid #f3d5a5;
+      padding: 6px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 8px 24px rgba(139, 30, 63, 0.12);
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active[data-page="homePage"] {
+      background: linear-gradient(135deg, #8b1e3f, #c93b63);
+      color: #fff;
+    }
+
+    .nav-btn.active[data-page="mehndiPage"] {
+      background: linear-gradient(135deg, #d97706, #15803d);
+      color: #fff;
+    }
+
+    .nav-btn.active[data-page="baratPage"] {
+      background: linear-gradient(135deg, #9f1239, #d49b35);
+      color: #fff;
+    }
+
+    .nav-btn.active[data-page="walimaPage"] {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #fff;
+    }
+
+    .nav-btn.active[data-page="rsvpPage"] {
+      background: linear-gradient(135deg, #6d28d9, #db2777);
+      color: #fff;
+    }
+
+    /* Page Views */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(43, 24, 32, 0.08);
+      border: 2px solid #f7dec0;
+    }
+
+    /* Event Specific Colorful Borders & Accents */
+    .theme-home {
+      border-top: 6px solid var(--maroon);
+      background: linear-gradient(180deg, #fff9f5 0%, #fff0f5 100%);
+    }
+
+    .theme-mehndi {
+      border-top: 6px solid var(--mehndi-yellow);
+      background: linear-gradient(180deg, #fffbeb 0%, #ecfdf5 100%);
+    }
+
+    .theme-barat {
+      border-top: 6px solid var(--barat-red);
+      background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 100%);
+    }
+
+    .theme-walima {
+      border-top: 6px solid var(--walima-teal);
+      background: linear-gradient(180deg, #f0fdfa 0%, #eff6ff 100%);
+    }
+
+    .theme-rsvp {
+      border-top: 6px solid #7c3aed;
+      background: linear-gradient(180deg, #faf5ff 0%, #fdf2f8 100%);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .couple-names {
+      font-size: 42px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #8b1e3f, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 12px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .section-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* Photos & Gallery */
+    .hero-photo {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 14px 8px 6px;
+      text-align: center;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: linear-gradient(145deg, #8b1e3f, #b82954);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 4px;
+      box-shadow: 0 6px 14px rgba(139, 30, 63, 0.22);
+    }
+
+    .time-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fde68a;
+      display: block;
+      line-height: 1;
+    }
+
+    .time-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    /* Detail Box */
+    .detail-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed rgba(0, 0, 0, 0.15);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+
+    .detail-box p {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #8b1e3f, #c93b63);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(139, 30, 63, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-mehndi {
+      background: linear-gradient(135deg, #d97706, #15803d);
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.25);
+    }
+
+    .btn-walima {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid #d6c5b3;
+      box-shadow: none;
+      padding: 10px 18px;
+    }
+
+    .page-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #e2d2df;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .rsvp-status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- FRONT PAGE: INTERACTIVE 3D ENVELOPE -->
+    <section class="envelope-stage" id="envelopeStage">
+      <div class="stage-heading">Bismillahir Rahmanir Rahim</div>
+      <div class="envelope-wrapper" id="envelopeWrapper" title="Tap to open envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">
+          <span class="mini-tag">Wedding Invitation</span>
+          <h2>Zarish &amp; Razi</h2>
+          <p>February 12 – 14, 2027</p>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <button class="wax-seal" id="openSealBtn" type="button">OPEN</button>
+      </div>
+      <p class="tap-hint">Tap the golden seal to open your invitation</p>
+    </section>
+
+    <!-- MAIN COLORFUL MULTI-PAGE INVITATION -->
+    <div class="app-shell" id="appShell">
+      <nav class="nav-bar" aria-label="Wedding Pages">
+        <button class="nav-btn active" data-page="homePage" type="button">Home</button>
+        <button class="nav-btn" data-page="mehndiPage" type="button">Mehndi</button>
+        <button class="nav-btn" data-page="baratPage" type="button">Barat</button>
+        <button class="nav-btn" data-page="walimaPage" type="button">Walima</button>
+        <button class="nav-btn" data-page="rsvpPage" type="button">RSVP</button>
+      </nav>
+
+      <!-- PAGE 1: COLORFUL HOME WITH PICS -->
+      <section class="page-view active" id="homePage">
+        <div class="card theme-home" style="text-align: center;">
+          <div class="eyebrow" style="color: var(--maroon);">Together With Their Families</div>
+          <h1 class="couple-names">Zarish &amp; Razi</h1>
+          <p class="section-note">Request the pleasure of your company at our wedding celebrations</p>
+
+          <!-- Main Front Page Photo -->
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+            alt="Hiba and Zain"
+          />
+
+          <div class="countdown">
+            <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+            <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+            <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Mins</span></div>
+            <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Secs</span></div>
+          </div>
+        </div>
+
+        <!-- Front Page Photo Gallery -->
+        <div class="card theme-home">
+          <h2 class="section-title" style="font-size: 28px; color: var(--maroon);">Our Festive Gallery</h2>
+          <p class="section-note">Moments of love, colors, and togetherness</p>
+          <div class="gallery-grid">
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Photo 1" />
+              <div class="gallery-caption">The Beginning</div>
+            </div>
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Photo 2" />
+              <div class="gallery-caption">Colors of Mehndi</div>
+            </div>
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Photo 3" />
+              <div class="gallery-caption">Forever Together</div>
+            </div>
+            <div class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" alt="Photo 4" />
+              <div class="gallery-caption">Celebration</div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 18px;">
+            <button class="btn" type="button" onclick="switchPage('mehndiPage')">Start Exploring Events &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: MEHNDI (YELLOW & GREEN THEME) -->
+      <section class="page-view" id="mehndiPage">
+        <div class="card theme-mehndi" style="text-align: center;">
+          <div class="eyebrow" style="color: var(--mehndi-green);">Function 01 • Dholki &amp; Mehndi</div>
+          <h2 class="section-title" style="color: #b45309;">Mehndi Night</h2>
+          <p class="section-note">Marigolds, music, henna &amp; vibrant colors</p>
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80"
+            alt="Mehndi celebration"
+          />
+          <div class="detail-box">
+            <p><strong>Date:</strong> Friday, February 12, 2027</p>
+            <p><strong>Time:</strong> 7:30 PM Onwards</p>
+            <p><strong>Venue:</strong> Garden Lawn, Model Town, Lahore</p>
+            <p><strong>Theme Colors:</strong> Mustard Yellow &amp; Emerald Green</p>
+          </div>
+          <a class="btn btn-mehndi" href="https://maps.google.com/?q=Model+Town+Lahore" target="_blank" rel="noopener">View Venue on Map</a>
+
+          <div class="page-actions">
+            <button class="btn btn-outline" type="button" onclick="switchPage('homePage')">&larr; Home</button>
+            <button class="btn btn-mehndi" type="button" onclick="switchPage('baratPage')">Barat Page &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: BARAT (CRIMSON RED & GOLD THEME) -->
+      <section class="page-view" id="baratPage">
+        <div class="card theme-barat" style="text-align: center;">
+          <div class="eyebrow" style="color: var(--barat-red);">Function 02 • The Royal Union</div>
+          <h2 class="section-title" style="color: var(--barat-red);">Nikkah &amp; Barat</h2>
+          <p class="section-note">A grand evening of blessings and celebration</p>
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80"
+            alt="Barat celebration"
+          />
+          <div class="detail-box">
+            <p><strong>Date:</strong> Saturday, February 13, 2027</p>
+            <p><strong>Nikkah:</strong> 6:00 PM | <strong>Dinner:</strong> 8:30 PM</p>
+            <p><strong>Venue:</strong> Royal Grand Marquee, Lahore</p>
+            <p><strong>Theme Colors:</strong> Crimson Red &amp; Antique Gold</p>
+          </div>
+          <a class="btn" href="https://maps.google.com/?q=Lahore" target="_blank" rel="noopener">View Venue on Map</a>
+
+          <div class="page-actions">
+            <button class="btn btn-outline" type="button" onclick="switchPage('mehndiPage')">&larr; Mehndi</button>
+            <button class="btn" type="button" onclick="switchPage('walimaPage')">Walima Page &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: WALIMA (TEAL & ROYAL BLUE THEME) -->
+      <section class="page-view" id="walimaPage">
+        <div class="card theme-walima" style="text-align: center;">
+          <div class="eyebrow" style="color: var(--walima-teal);">Function 03 • Reception Dinner</div>
+          <h2 class="section-title" style="color: var(--walima-teal);">Walima Reception</h2>
+          <p class="section-note">An elegant evening with family &amp; loved ones</p>
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80"
+            alt="Walima dinner"
+          />
+          <div class="detail-box">
+            <p><strong>Date:</strong> Sunday, February 14, 2027</p>
+            <p><strong>Reception:</strong> 8:00 PM | <strong>Dinner:</strong> 9:00 PM</p>
+            <p><strong>Venue:</strong> Pearl Banquet Hall, Lahore</p>
+            <p><strong>Theme Colors:</strong> Peacock Teal &amp; Silver</p>
+          </div>
+          <a class="btn btn-walima" href="https://maps.google.com/?q=Lahore" target="_blank" rel="noopener">View Venue on Map</a>
+
+          <div class="page-actions">
+            <button class="btn btn-outline" type="button" onclick="switchPage('baratPage')">&larr; Barat</button>
+            <button class="btn btn-walima" type="button" onclick="switchPage('rsvpPage')">Confirm RSVP &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: RSVP -->
+      <section class="page-view" id="rsvpPage">
+        <div class="card theme-rsvp">
+          <h2 class="section-title" style="color: #6d28d9;">Kindly Reply</h2>
+          <p class="section-note">Confirm your presence for our celebrations</p>
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label for="guestName">Your Full Name</label>
+              <input id="guestName" type="text" required placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+              <label for="attendance">Will You Attend?</label>
+              <select id="attendance" required>
+                <option value="Joyfully Accepts">Joyfully Accepts</option>
+                <option value="Regretfully Declines">Regretfully Declines</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eventsSelect">Events Attending</label>
+              <select id="eventsSelect">
+                <option value="All Events (Mehndi, Barat & Walima)">All Events (Mehndi, Barat &amp; Walima)</option>
+                <option value="Barat & Walima">Barat &amp; Walima</option>
+                <option value="Walima Only">Walima Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guestsCount">Number of Guests</label>
+              <select id="guestsCount">
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guestNote">Wishes for the Couple</label>
+              <textarea id="guestNote" rows="2" placeholder="Write your blessings..."></textarea>
+            </div>
+            <button class="btn" type="submit" style="width: 100%; background: linear-gradient(135deg, #6d28d9, #db2777);">Send RSVP</button>
+          </form>
+          <div class="rsvp-status" id="rsvpStatus"></div>
+
+          <div style="text-align: center; margin-top: 16px;">
+            <button class="btn btn-outline" type="button" onclick="switchPage('homePage')">&larr; Back to Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const envelopeWrapper = document.getElementById("envelopeWrapper");
+    const envelopeStage = document.getElementById("envelopeStage");
+    const appShell = document.getElementById("appShell");
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page-view");
+
+    // Envelope Open Animation -> Reveal Full Invitation
+    envelopeWrapper.addEventListener("click", () => {
+      if (envelopeWrapper.classList.contains("opened")) return;
+      envelopeWrapper.classList.add("opened");
+
+      setTimeout(() => {
+        envelopeStage.style.display = "none";
+        appShell.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 1250);
+    });
+
+    // Switch between separate pages
+    function switchPage(pageId) {
+      pages.forEach((page) => {
+        page.classList.toggle("active", page.id === pageId);
+      });
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    // Countdown timer
+    const targetDate = new Date("2027-02-13T18:00:00").getTime();
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) return;
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RSVP confirmation
+    const rsvpForm = document.getElementById("rsvpForm");
+    const rsvpStatus = document.getElementById("rsvpStatus");
+
+    rsvpForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const status = document.getElementById("attendance").value;
+      const events = document.getElementById("eventsSelect").value;
+      const count = document.getElementById("guestsCount").value;
+
+      rsvpStatus.style.display = "block";
+      rsvpStatus.textContent = `Thank you, ${name}! Your RSVP (${status} — ${events}, ${count}) has been recorded.`;
+      rsvpForm.reset();
+    });
+  </script>
+</body>
+</html>
